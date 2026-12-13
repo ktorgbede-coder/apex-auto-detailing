@@ -69,7 +69,7 @@
 
 **Challenges worth discussing**
 - *Wide car photo in a portrait viewport:* solved with a separate mobile composition instead of `object-fit` cropping
-- *Honest before/after without real client photos:* a CSS "before" treatment (haze, desaturation, a swirl texture) over the same frame, clearly labelled as a simulation
+- *Honest before/after without real client photos:* a CSS "before" treatment (haze, desaturation and softness) over the same frame, clearly labelled as a simulation
 - *Scroll reveals on lazily loaded routes:* the IntersectionObserver's first callback could arrive late, so elements already on screen now reveal immediately on mount
 - *A map without a map library:* city positions projected from real coordinates into a small, styled SVG
 - *Crawlable HTML from a React SPA:* React 19 moves large Suspense boundaries into hidden, script-revealed chunks by default, so lazy pages would have reached crawlers as a loading spinner. Setting `progressiveChunkSize` inlines them, and the build links each route's CSS to avoid layout shift

@@ -37,12 +37,8 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  /* Concentric swirl marks + speckled water spots + hazy film */
+  /* A dull, hazy film: faded paint without any pattern overlay */
   background:
-    repeating-radial-gradient(circle at 62% 38%, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 6px),
-    repeating-radial-gradient(circle at 22% 70%, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 9px),
-    radial-gradient(rgb(255 255 255 / 0.16) 1px, transparent 1.6px) 0 0 / 23px 19px,
-    radial-gradient(rgb(255 255 255 / 0.1) 1.2px, transparent 2px) 7px 11px / 37px 31px,
     linear-gradient(rgb(170 160 140 / 0.14), rgb(120 110 95 / 0.18));
   mix-blend-mode: screen;
 }
@@ -53,8 +49,6 @@
 
 .compare--interior .compare__texture {
   background:
-    radial-gradient(rgb(210 190 160 / 0.22) 1px, transparent 1.8px) 0 0 / 17px 15px,
-    radial-gradient(rgb(200 180 150 / 0.16) 1.4px, transparent 2.2px) 5px 9px / 29px 23px,
     linear-gradient(rgb(120 100 70 / 0.18), rgb(90 75 55 / 0.22));
 }
 
