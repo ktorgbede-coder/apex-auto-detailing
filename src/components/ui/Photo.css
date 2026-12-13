@@ -1,0 +1,24 @@
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: var(--c-surface-2);
+}
+
+/* Shared zoom-on-hover behaviour for image cards */
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--c-surface-2);
+}
+
+.photo-frame .photo {
+  transition: transform 1.2s var(--ease-out), filter var(--dur-slow) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .is-zoomable:hover .photo,
+  .is-zoomable:focus-within .photo {
+    transform: scale(1.045);
+  }
+}

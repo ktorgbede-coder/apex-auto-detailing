@@ -1,0 +1,200 @@
+/* ==========================================================================
+   Home hero
+   Mobile: text first, then the car as a wide cinematic band (a wide car in a
+   portrait viewport would otherwise be cropped to a door handle).
+   Desktop: full-bleed image; the studio shot's black backdrop is extended
+   into the page with scrims so the car sits below the headline.
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--header-h) + clamp(2.5rem, 6vw, 4rem));
+  overflow: hidden;
+  background: #070708;
+}
+
+.hero__media {
+  order: 2;
+  position: relative;
+  z-index: -2;
+  width: 150%;
+  margin-left: -25%;
+  margin-top: calc(var(--s-6) * -1);
+  aspect-ratio: 16 / 10;
+}
+
+.hero__media .photo {
+  background: #070708;
+  animation: hero-settle 2.4s var(--ease-out) both;
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, #070708 0%, rgb(7 7 8 / 0) 45%),
+    linear-gradient(to top, var(--c-bg) 0%, rgb(16 17 20 / 0) 22%);
+}
+
+.hero__inner {
+  order: 1;
+}
+
+.hero__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+  max-width: 46rem;
+}
+
+.hero__title {
+  font-size: clamp(2.25rem, 0.55rem + 7.6vw, 7rem);
+  line-height: 0.95;
+}
+
+.hero__line {
+  display: inline-block;
+  animation: rise 1s var(--ease-out) both;
+}
+
+.hero__line:nth-child(2) {
+  animation-delay: 90ms;
+}
+.hero__line:nth-child(3) {
+  animation-delay: 180ms;
+}
+
+.hero__kicker,
+.hero__lead,
+.hero__actions {
+  animation: rise 1s var(--ease-out) both;
+}
+
+.hero__kicker {
+  animation-delay: 0ms;
+}
+.hero__lead {
+  animation-delay: 280ms;
+  color: #c4c4c4;
+}
+.hero__actions {
+  animation-delay: 360ms;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-2);
+}
+
+/* ---- Spec bar ---------------------------------------------------------- */
+.hero__specs-wrap {
+  order: 3;
+}
+
+.hero__specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--c-line);
+}
+
+.hero__spec {
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+  padding: var(--s-5) var(--s-4) var(--s-6) 0;
+  animation: rise 1s var(--ease-out) both;
+  animation-delay: calc(500ms + var(--i) * 80ms);
+}
+
+.hero__spec dd {
+  font-stretch: 110%;
+  font-weight: 550;
+  font-size: var(--fs-md);
+}
+
+@media (max-width: 29.99rem) {
+  .hero__actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media (min-width: 48rem) {
+  .hero__specs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .hero__spec + .hero__spec {
+    padding-left: var(--s-5);
+    border-left: 1px solid var(--c-line);
+  }
+  .hero__spec:nth-child(3) {
+    padding-left: var(--s-5);
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    /* Fill the screen, but never stretch absurdly on very tall displays */
+    min-height: clamp(44rem, 100svh, 62rem);
+    padding-top: calc(var(--header-h) + clamp(3rem, 8vh, 6rem));
+  }
+
+  .hero__title {
+    font-size: clamp(3.5rem, 1rem + 5.2vw, 6rem);
+  }
+
+  .hero__lead {
+    max-width: 30rem;
+  }
+
+  /* The car occupies the right two-thirds, so copy never sits on the bodywork.
+     Masks dissolve the photo's black studio backdrop into the page. */
+  .hero__media {
+    position: absolute;
+    right: -4%;
+    bottom: 12%;
+    width: 68%;
+    margin: 0;
+    aspect-ratio: 1.6;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 24%),
+      linear-gradient(to bottom, transparent 0%, #000 22%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 24%),
+      linear-gradient(to bottom, transparent 0%, #000 22%);
+    mask-composite: intersect;
+  }
+
+  .hero__scrim {
+    background: linear-gradient(to top, var(--c-bg) 0%, rgb(16 17 20 / 0) 22%);
+  }
+
+  .hero__specs-wrap {
+    margin-top: auto;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Transform only: animating the LCP image's opacity would delay the LCP metric. */
+@keyframes hero-settle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: none;
+  }
+}

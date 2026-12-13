@@ -1,0 +1,124 @@
+.service-detail {
+  display: grid;
+  gap: var(--s-7);
+  padding-block: clamp(3rem, 2rem + 4vw, 5.5rem);
+  border-top: 1px solid var(--c-line);
+  scroll-margin-top: calc(var(--header-h) + var(--s-5));
+}
+
+.service-detail:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.service-detail__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-sm);
+}
+
+.service-detail__num {
+  position: absolute;
+  left: var(--s-5);
+  bottom: var(--s-3);
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: clamp(3.5rem, 2rem + 6vw, 7rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.55);
+  pointer-events: none;
+}
+
+.service-detail__body {
+  display: grid;
+  gap: var(--s-5);
+  align-content: center;
+}
+
+.service-detail__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.service-detail__badge {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid rgb(198 161 91 / 0.5);
+  border-radius: var(--r-pill);
+  color: var(--c-gold);
+}
+
+.service-detail__desc {
+  color: var(--c-muted);
+  max-width: 36rem;
+}
+
+.service-detail__includes {
+  margin-bottom: var(--s-2);
+}
+
+@media (min-width: 40rem) {
+  .service-detail__includes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-6);
+  }
+}
+
+.service-detail__meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 1px solid var(--c-line);
+}
+
+.service-detail__meta > div {
+  display: grid;
+  gap: var(--s-2);
+  padding-block: var(--s-4);
+}
+
+.service-detail__meta > div + div {
+  padding-left: var(--s-5);
+  border-left: 1px solid var(--c-line);
+}
+
+.service-detail__meta dt {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.service-detail__meta dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-2);
+  font-size: var(--fs-lg);
+  font-stretch: 110%;
+  font-weight: 600;
+}
+
+.service-detail__illustrative {
+  font-family: var(--f-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+}
+
+.service-detail .btn {
+  justify-self: start;
+}
+
+@media (min-width: 64rem) {
+  .service-detail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .service-detail.is-flipped .service-detail__media {
+    order: 2;
+  }
+}

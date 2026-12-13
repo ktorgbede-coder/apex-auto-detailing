@@ -1,0 +1,122 @@
+.contact {
+  display: grid;
+  gap: var(--s-6);
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .contact {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: var(--s-7);
+  }
+
+  .contact__aside {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-5));
+  }
+}
+
+.contact__aside {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.contact-card {
+  display: grid;
+  gap: var(--s-5);
+  padding: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-sm);
+}
+
+.contact-card__list {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.contact-card__list > li {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr;
+  gap: var(--s-4);
+  font-size: var(--fs-sm);
+}
+
+.contact-card__list > li > svg {
+  margin-top: 0.15rem;
+  color: var(--c-gold);
+}
+
+.contact-card__list > li > div {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.contact-card__k {
+  font-family: var(--f-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.contact-card__list a {
+  font-size: var(--fs-base);
+  font-weight: 550;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  padding-block: 0.15rem;
+}
+
+.contact-card__list a:hover {
+  color: var(--c-gold);
+}
+
+.contact-card__small {
+  font-size: var(--fs-xs);
+}
+
+.contact-card__hours div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.contact-card__hours dt {
+  color: var(--c-muted);
+}
+
+.contact-card__note {
+  justify-self: start;
+}
+
+.next-steps {
+  display: grid;
+  gap: var(--s-4);
+  padding: 0;
+  list-style: none;
+  counter-reset: next;
+}
+
+.next-steps li {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  padding-left: 2.5rem;
+  font-size: var(--fs-sm);
+  counter-increment: next;
+}
+
+.next-steps li::before {
+  content: counter(next, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  font-family: var(--f-mono);
+  font-size: var(--fs-xs);
+  color: var(--c-gold);
+}
+
+.contact-card__areas {
+  font-size: var(--fs-sm);
+}

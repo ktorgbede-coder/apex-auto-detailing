@@ -1,0 +1,77 @@
+.process__title {
+  margin-bottom: var(--s-6);
+}
+
+.process__list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  counter-reset: step;
+}
+
+.process__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--s-5);
+  row-gap: var(--s-2);
+  padding-block: var(--s-5);
+  border-top: 1px solid var(--c-line);
+}
+
+.process__num {
+  grid-row: span 2;
+  font-family: var(--f-mono);
+  font-size: var(--fs-sm);
+  color: var(--c-gold);
+  padding-top: 0.2rem;
+}
+
+.process__name {
+  font-size: var(--fs-lg);
+  font-stretch: 115%;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+
+.process__text {
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+  max-width: 28rem;
+}
+
+@media (min-width: 64rem) {
+  .process__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-6);
+  }
+
+  .process__step {
+    grid-template-columns: 1fr;
+    padding-top: var(--s-6);
+    border-top: 1px solid var(--c-line-strong);
+  }
+
+  .process__num {
+    grid-row: auto;
+  }
+
+  /* Gold segment fills in as each step reveals */
+  .process__step::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    height: 1px;
+    width: 100%;
+    background: var(--c-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.2s var(--ease-out) calc(var(--reveal-delay, 0ms) + 300ms);
+  }
+
+  .process__step.is-visible::before {
+    transform: scaleX(1);
+  }
+}

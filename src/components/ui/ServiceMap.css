@@ -1,0 +1,94 @@
+.service-map {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-sm);
+  background: var(--c-bg);
+  font-family: var(--f-mono);
+}
+
+.service-map__ocean {
+  fill: rgb(198 161 91 / 0.045);
+}
+
+.service-map__swell {
+  fill: none;
+  stroke: rgb(198 161 91 / 0.12);
+  stroke-dasharray: 2 8;
+}
+
+.service-map__coast {
+  fill: none;
+  stroke: rgb(198 161 91 / 0.55);
+  stroke-width: 1.5;
+}
+
+.service-map__radius {
+  fill: rgb(198 161 91 / 0.035);
+  stroke: rgb(198 161 91 / 0.35);
+  stroke-dasharray: 4 6;
+}
+
+.service-map__radius--inner {
+  fill: rgb(198 161 91 / 0.04);
+  stroke-opacity: 0.6;
+}
+
+.service-map__city circle {
+  fill: var(--c-muted);
+}
+
+.service-map__city text {
+  font-size: 11px;
+  fill: var(--c-muted);
+  letter-spacing: 0.04em;
+}
+
+.service-map__city.is-primary circle {
+  fill: var(--c-gold);
+}
+
+.service-map__city.is-primary text {
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--c-text);
+}
+
+.service-map__city.is-home text {
+  fill: var(--c-gold);
+}
+
+.service-map__pulse {
+  fill: none !important;
+  stroke: var(--c-gold);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: map-pulse 2.6s var(--ease-out) infinite;
+}
+
+@keyframes map-pulse {
+  from {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.service-map__ocean-label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  fill: rgb(198 161 91 / 0.55);
+}
+
+.service-map__compass path {
+  fill: var(--c-gold);
+}
+
+.service-map__compass text {
+  font-size: 10px;
+  fill: var(--c-muted);
+}

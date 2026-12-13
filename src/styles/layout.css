@@ -1,0 +1,149 @@
+/* ==========================================================================
+   Layout primitives & shared typographic patterns
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: calc(var(--container-narrow) + var(--gutter) * 2);
+}
+
+.section {
+  padding-block: var(--section-y);
+  position: relative;
+}
+
+.section--surface {
+  background: var(--c-surface);
+}
+
+.section--tight {
+  padding-block: calc(var(--section-y) * 0.6);
+}
+
+/* Hairline between stacked sections of the same color */
+.section--ruled {
+  border-top: 1px solid var(--c-line);
+}
+
+/* ---- Display type ----------------------------------------------------- */
+.display {
+  font-stretch: var(--stretch-display);
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-tight);
+  text-transform: uppercase;
+}
+
+.display em,
+.accent {
+  font-style: normal;
+  color: var(--c-gold);
+}
+
+.h-xl {
+  font-size: var(--fs-4xl);
+}
+.h-lg {
+  font-size: var(--fs-3xl);
+}
+.h-md {
+  font-size: var(--fs-2xl);
+}
+.h-sm {
+  font-size: var(--fs-xl);
+}
+
+.lead {
+  font-size: var(--fs-md);
+  color: var(--c-muted);
+  max-width: 38rem;
+}
+
+.muted {
+  color: var(--c-muted);
+}
+
+/* Monospace "spec sheet" label — used for eyebrows, indices, meta */
+.label {
+  font-family: var(--f-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.label--gold {
+  color: var(--c-gold);
+}
+
+/* Disclosure chip for illustrative / sample content */
+.note-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-pill);
+  font-family: var(--f-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  line-height: 1.3;
+}
+
+.note-chip svg {
+  flex: none;
+  color: var(--c-gold);
+}
+
+/* Check-mark list used in service details */
+.check-list {
+  display: grid;
+  gap: var(--s-3);
+  padding: 0;
+  list-style: none;
+}
+
+.check-list li {
+  display: grid;
+  grid-template-columns: 1.125rem 1fr;
+  gap: var(--s-3);
+  align-items: start;
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
+
+.check-list svg {
+  margin-top: 0.2em;
+  color: var(--c-gold);
+}
+
+/* ---- Grids ------------------------------------------------------------- */
+.grid {
+  display: grid;
+  gap: var(--s-5);
+}
+
+@media (min-width: 48rem) {
+  .grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

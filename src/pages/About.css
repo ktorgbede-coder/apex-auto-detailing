@@ -1,0 +1,124 @@
+.story {
+  display: grid;
+  gap: var(--s-8);
+}
+
+.story__media {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-sm);
+}
+
+.story__text {
+  display: grid;
+  gap: var(--s-5);
+  align-content: center;
+}
+
+.story__lead {
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+}
+
+.story__text .muted {
+  max-width: 36rem;
+}
+
+.story__sign {
+  font-family: var(--f-mono);
+  font-size: var(--fs-sm);
+  color: var(--c-gold);
+}
+
+@media (min-width: 64rem) {
+  .story {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    gap: clamp(3rem, 7vw, 7rem);
+  }
+}
+
+/* ---- Values ----------------------------------------------------------- */
+.values {
+  display: grid;
+  gap: 1px;
+  background: var(--c-line);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+
+.values__item {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  background: var(--c-surface);
+}
+
+.values__num {
+  font-family: var(--f-mono);
+  font-size: var(--fs-sm);
+  color: var(--c-gold);
+}
+
+.values__title {
+  font-size: var(--fs-xl);
+  font-stretch: 118%;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+
+@media (min-width: 40rem) {
+  .values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .values {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---- Manifesto -------------------------------------------------------- */
+.manifesto {
+  display: grid;
+  gap: var(--s-6);
+  justify-items: center;
+  text-align: center;
+}
+
+.manifesto .display {
+  text-transform: none;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.manifesto::before {
+  content: '';
+  width: 3rem;
+  height: 1px;
+  background: var(--c-gold);
+}
+
+/* ---- Image strip ------------------------------------------------------ */
+.strip {
+  display: grid;
+  gap: var(--s-5);
+  margin-top: clamp(3rem, 2rem + 4vw, 5rem);
+}
+
+.strip__item {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.strip__media {
+  aspect-ratio: 1;
+  border-radius: var(--r-sm);
+}
+
+@media (min-width: 48rem) {
+  .strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

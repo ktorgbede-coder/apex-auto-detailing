@@ -1,0 +1,112 @@
+.btn {
+  --btn-h: 3.25rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: var(--btn-h);
+  padding: 0 1.65rem;
+  border: 1px solid transparent;
+  border-radius: var(--r-xs);
+  font-family: var(--f-sans);
+  font-stretch: 112%;
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn__arrow {
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.btn:hover .btn__arrow,
+.btn:focus-visible .btn__arrow {
+  transform: translateX(4px);
+}
+
+/* ---- Primary: solid gold with a single light sweep on hover ---------- */
+.btn--primary {
+  background: var(--c-gold);
+  color: var(--c-bg);
+}
+
+.btn--primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 25%, rgb(255 255 255 / 0.38) 50%, transparent 75%);
+  transform: translateX(-110%);
+  transition: transform 0.7s var(--ease-out);
+}
+
+.btn--primary:hover {
+  background: var(--c-gold-hi);
+}
+
+.btn--primary:hover::before {
+  transform: translateX(110%);
+}
+
+/* ---- Outline: hairline, turns gold on hover --------------------------- */
+.btn--outline {
+  border-color: var(--c-line-strong);
+  color: var(--c-text);
+  background: rgb(16 17 20 / 0.35);
+}
+
+.btn--outline:hover {
+  border-color: var(--c-gold);
+  color: var(--c-gold-hi);
+}
+
+/* ---- Link: text-only CTA with an animated underline ------------------- */
+.btn--link {
+  --btn-h: 2.75rem; /* still a ≥ 24px target (WCAG 2.2 — 2.5.8) */
+  padding: 0;
+  color: var(--c-gold);
+  border: 0;
+  overflow: visible;
+}
+
+.btn--link span {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size var(--dur) var(--ease-out);
+}
+
+.btn--link:hover span,
+.btn--link:focus-visible span {
+  background-size: 100% 1px;
+}
+
+.btn--sm {
+  --btn-h: 2.75rem;
+  padding-inline: 1.15rem;
+  font-size: var(--fs-xs);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

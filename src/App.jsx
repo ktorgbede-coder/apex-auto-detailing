@@ -1,0 +1,27 @@
+import { lazy } from 'react';
+import { Route, Routes } from 'react-router-dom';
+import Layout from './components/layout/Layout.jsx';
+import Home from './pages/Home.jsx';
+
+// The home page ships in the main bundle (fastest first paint for most visitors);
+// every other page is code-split and loaded on demand.
+const Services = lazy(() => import('./pages/Services.jsx'));
+const About = lazy(() => import('./pages/About.jsx'));
+const Gallery = lazy(() => import('./pages/Gallery.jsx'));
+const Contact = lazy(() => import('./pages/Contact.jsx'));
+const NotFound = lazy(() => import('./pages/NotFound.jsx'));
+
+export default function App() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="services" element={<Services />} />
+        <Route path="about" element={<About />} />
+        <Route path="gallery" element={<Gallery />} />
+        <Route path="contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
+  );
+}

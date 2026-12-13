@@ -1,0 +1,50 @@
+.ba__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-4);
+  margin-bottom: var(--s-5);
+}
+
+.ba__tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  padding: var(--s-1);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-sm);
+  background: var(--c-surface);
+}
+
+.ba__tab {
+  min-height: 2.75rem;
+  padding: 0 var(--s-5);
+  border-radius: var(--r-xs);
+  font-size: var(--fs-sm);
+  font-weight: 550;
+  color: var(--c-muted);
+  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+}
+
+.ba__tab:hover {
+  color: var(--c-text);
+}
+
+.ba__tab[aria-selected='true'] {
+  background: var(--c-gold);
+  color: var(--c-bg);
+}
+
+.ba__panel {
+  animation: ba-in 0.6s var(--ease-out);
+}
+
+@keyframes ba-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
