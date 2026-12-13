@@ -11,7 +11,7 @@ export const site = {
   name: 'Apex Auto Detailing',
   shortName: 'Apex',
   tagline: 'Perfection Is In The Details.',
-  url: 'https://apex-auto-detailing.netlify.app',
+  url: 'https://apexautod3tail.netlify.app',
   phone: '(954) 555-0142',
   phoneHref: 'tel:+19545550142',
   email: 'hello@apexdetailing.example',

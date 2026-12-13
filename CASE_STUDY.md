@@ -47,7 +47,7 @@
 
 **Honesty as a design principle**
 - Illustrative prices, sample testimonials, simulated "before" images and placeholder contacts are all **visibly labelled**
-- The booking form never pretends to submit: its success state explicitly says demo mode
+- The booking form only confirms after the server accepts the request. If sending fails, the user keeps their input and gets a phone fallback
 
 ## 6. UX considerations
 - **Conversion path:** "Book" is in the header, hero, every service, and a closing CTA on every page. "Book this service" pre-fills the form via the URL
@@ -78,7 +78,8 @@
 - A reusable system: swapping brand tokens and data files re-skins it for another local service business
 
 ## 9. Reflection & next steps
-- Connect Netlify Forms or Formspree, then add real confirmation and failure states
+- ✅ Connected Netlify Forms: booking requests arrive by email, with sending, success and failure states and spam protection
+- Send customers an automatic confirmation email (e.g. a Netlify Function and a free email API)
 - Swap in real client photography and verified Google reviews
 - Add LocalBusiness JSON-LD structured data and per-city landing pages for local SEO
 - Run a usability test with 5 car owners on the booking flow

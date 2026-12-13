@@ -45,6 +45,24 @@
         Apex Auto Detailing — please enable JavaScript to view this site.
       </p>
     </noscript>
+    <!--
+      Netlify Forms registration. Netlify finds forms by scanning the deployed HTML,
+      and the real booking form is rendered by React, so this hidden copy declares
+      the form name and field names. The React form submits to it via fetch().
+    -->
+    <form name="booking" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="booking" />
+      <input name="subject" />
+      <input name="name" />
+      <input name="email" />
+      <input name="phone" />
+      <input name="vehicle" />
+      <input name="service" />
+      <input name="date" />
+      <textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
+
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

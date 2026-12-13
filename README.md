@@ -2,7 +2,7 @@
 
 A complete, production-quality marketing website for **Apex Auto Detailing**, a *fictional* premium mobile detailing studio in Deerfield Beach, Florida. It was designed and built as a UI/UX and front-end portfolio piece: a site you could hand to a real client.
 
-> **Concept project.** Business details (phone, email, testimonials, prices) are clearly labelled placeholders or sample content. The booking form validates in the browser but **does not send data anywhere**. See [Connecting a real form backend](#connecting-a-real-form-backend).
+> **Concept project.** Business details (phone, email, testimonials, prices) are clearly labelled placeholders or sample content. The booking form is live: submissions are delivered by email through Netlify Forms. See [How booking requests are delivered](#how-booking-requests-are-delivered).
 
 ---
 
@@ -10,6 +10,7 @@ A complete, production-quality marketing website for **Apex Auto Detailing**, a 
 
 | | |
 |---|---|
+| **Live site** | https://apexautod3tail.netlify.app |
 | **Pages** | Home · Services · Gallery · About · Contact/Booking · 404 |
 | **Stack** | React 19, Vite, React Router, plain CSS (custom design tokens), Lucide icons |
 | **Fonts** | Archivo (variable width axis) + JetBrains Mono, self-hosted via Fontsource |
@@ -34,7 +35,7 @@ A complete, production-quality marketing website for **Apex Auto Detailing**, a 
   - an error summary that takes focus and links to each field
   - US phone auto-formatting, a date window from tomorrow to 12 months out, and Sundays blocked
   - service preselection via `?service=` (each "Book this service" button uses it)
-  - an honest **demo-mode success state** that summarizes the request
+  - real delivery via **Netlify Forms**, with sending, success and failure states and a spam honeypot
 - Services page with a comparison table and a no-JS FAQ (`<details>`)
 
 **Quality**
@@ -107,13 +108,22 @@ To use **your own photos**, the simplest route is to host them on any image CDN 
 
 > If you change the hero photo, update the `<link rel="preload">` in `index.html` to match.
 
-### Connecting a real form backend
-Both of these free options work with static hosting:
+### How booking requests are delivered
+The booking form uses **[Netlify Forms](https://docs.netlify.com/forms/setup/)** (free: 100 submissions a month):
 
-- **Netlify Forms:** add `data-netlify="true"` and a hidden `form-name` input to the form, then `fetch('/', { method: 'POST', body: new URLSearchParams(values) })` in `handleSubmit`.
-- **Formspree** (free tier): `fetch('https://formspree.io/f/<your-id>', { method: 'POST', body: JSON.stringify(values), headers: { 'Content-Type': 'application/json', Accept: 'application/json' } })`.
+1. `index.html` contains a hidden `<form name="booking" data-netlify="true">` that lists the field names. Netlify detects it when the site deploys.
+2. `BookingForm.jsx` validates the request, then POSTs it to `/` as `application/x-www-form-urlencoded` with `form-name=booking`.
+3. Netlify stores the submission (**Site → Forms**) and sends an email notification.
 
-After connecting one, replace the demo-mode text in `BookingForm.jsx` with a real confirmation, and add an error state for network failures.
+The recipient address is set **only in the Netlify dashboard**, never in this public repository, so it can't be harvested by spam bots.
+
+One-time Netlify setup:
+1. **Site configuration → Forms → Enable form detection**, then redeploy (**Deploys → Trigger deploy → Deploy site**).
+2. **Site configuration → Notifications → Emails and webhooks → Form submission notifications → Add notification → Email notification**. Choose the `booking` form and enter the address that should receive requests.
+
+Spam protection: a hidden honeypot field (`bot-field`) plus Netlify's built-in spam filtering.
+
+When running locally (`npm run dev`), Netlify Forms isn't available, so the form shows its success screen with a "Local development: not sent" notice.
 
 ## Deploying for free
 

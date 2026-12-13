@@ -4,6 +4,7 @@ import { CircleAlert, CircleCheck, Info, RotateCcw } from 'lucide-react';
 import Field from './Field.jsx';
 import Button from '../ui/Button.jsx';
 import { services } from '../../data/services.js';
+import { site } from '../../data/site.js';
 import {
   formatDisplayDate,
   formatPhone,
@@ -31,6 +32,35 @@ const NOT_SURE = 'not-sure';
 const serviceName = (slug) =>
   slug === NOT_SURE ? 'Not sure yet, please recommend one' : services.find((s) => s.slug === slug)?.name ?? '';
 
+const FORM_NAME = 'booking'; // must match the hidden registration form in index.html
+
+// Netlify Forms only exists on the deployed site, so local dev never sends.
+const IS_DEV = import.meta.env.DEV;
+
+/** Posts a booking to Netlify Forms, which stores it and emails the site owner. */
+async function sendBooking(values) {
+  const service = serviceName(values.service);
+  const body = new URLSearchParams({
+    'form-name': FORM_NAME,
+    subject: `New booking request: ${service} for ${values.name.trim()}`,
+    name: values.name.trim(),
+    email: values.email.trim(),
+    phone: values.phone,
+    vehicle: values.vehicle.trim(),
+    service,
+    date: formatDisplayDate(values.date),
+    message: values.message.trim(),
+    'bot-field': '',
+  });
+
+  const response = await fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: body.toString(),
+  });
+  if (!response.ok) throw new Error(`Booking submission failed (HTTP ${response.status})`);
+}
+
 /**
  * Booking request form.
  *
@@ -40,9 +70,9 @@ const serviceName = (slug) =>
  *    the message disappears as soon as it is fixed
  *  - on submit, every field is checked; an error summary receives focus
  *
- * IMPORTANT: there is no backend. A valid submission shows a clear
- * demo-mode confirmation and nothing is transmitted. See README → "Connecting
- * a real form backend" for free options (Netlify Forms, Formspree).
+ * Delivery: valid requests are sent to Netlify Forms, which emails them to the
+ * address set in the Netlify dashboard (never in this public code). See
+ * README → "How booking requests are delivered".
  */
 export default function BookingForm() {
   const [params] = useSearchParams();
@@ -51,11 +81,14 @@ export default function BookingForm() {
   const [values, setValues] = useState({ ...EMPTY, service: preselected });
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
-  const [status, setStatus] = useState('idle'); // 'idle' | 'error' | 'success'
+  // 'idle' | 'error' (validation) | 'submitting' | 'failed' (network/server) | 'success'
+  const [status, setStatus] = useState('idle');
   const [submitted, setSubmitted] = useState(null);
 
   const summaryRef = useRef(null);
   const successRef = useRef(null);
+  const failedRef = useRef(null);
+  const honeypotRef = useRef(null);
   const formRef = useRef(null);
   const bounds = useMemo(() => getDateBounds(), []);
 
@@ -81,8 +114,9 @@ export default function BookingForm() {
     setErrors((e) => ({ ...e, [name]: validateField(name, value) }));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    if (status === 'submitting') return; // ignore double clicks
     const found = validateAll(values);
     setTouched(Object.fromEntries(Object.keys(values).map((k) => [k, true])));
     setErrors(found);
@@ -93,12 +127,24 @@ export default function BookingForm() {
       return;
     }
 
-    setSubmitted({ ...values, phone: formatPhone(values.phone) });
-    setStatus('success');
-    requestAnimationFrame(() => {
-      successRef.current?.focus();
-      successRef.current?.scrollIntoView({ block: 'center' });
-    });
+    const clean = { ...values, phone: formatPhone(values.phone) };
+    // Spam bots fill every field, including the hidden honeypot: pretend success, send nothing.
+    const isBot = Boolean(honeypotRef.current?.value);
+
+    setStatus('submitting');
+    try {
+      if (!IS_DEV && !isBot) await sendBooking(clean);
+      setSubmitted(clean);
+      setStatus('success');
+      requestAnimationFrame(() => {
+        successRef.current?.focus();
+        successRef.current?.scrollIntoView({ block: 'center' });
+      });
+    } catch (error) {
+      console.error(error);
+      setStatus('failed');
+      requestAnimationFrame(() => failedRef.current?.focus());
+    }
   };
 
   const handleReset = () => {
@@ -127,16 +173,21 @@ export default function BookingForm() {
           <CircleCheck size={30} strokeWidth={1.5} />
         </span>
         <h2 id="success-title" className="display h-sm">
-          Request ready, {submitted.name.split(' ')[0]}.
+          Request sent, {submitted.name.trim().split(' ')[0]}.
         </h2>
-        <p className="form-success__demo">
-          <Info size={16} aria-hidden="true" />
-          <span>
-            <strong>Demo mode:</strong> this portfolio site isn’t connected to a booking system, so{' '}
-            <strong>nothing was sent and no appointment has been booked.</strong> On a live site, Apex would receive
-            this request and reply within one business day.
-          </span>
+        <p className="muted">
+          Thanks, we’ve received your booking request. We’ll reply within one business day to confirm your
+          appointment time and quote. Nothing is booked until we confirm.
         </p>
+        {IS_DEV && (
+          <p className="form-success__demo">
+            <Info size={16} aria-hidden="true" />
+            <span>
+              <strong>Local development:</strong> Netlify Forms only works on the deployed site, so{' '}
+              <strong>this request was not sent.</strong>
+            </span>
+          </p>
+        )}
 
         <h3 className="label label--gold">Request summary</h3>
         <dl className="form-success__summary">
@@ -167,7 +218,15 @@ export default function BookingForm() {
 
   /* ---- Form ------------------------------------------------------------ */
   return (
-    <form ref={formRef} className="booking-form" onSubmit={handleSubmit} noValidate aria-labelledby="booking-title">
+    <form
+      ref={formRef}
+      name={FORM_NAME}
+      className="booking-form"
+      onSubmit={handleSubmit}
+      noValidate
+      aria-labelledby="booking-title"
+      aria-busy={status === 'submitting'}
+    >
       <div className="booking-form__head">
         <h2 id="booking-title" className="display h-sm">
           Request an appointment
@@ -176,10 +235,12 @@ export default function BookingForm() {
           All fields are required unless marked optional. We’ll confirm availability and a firm quote before anything is
           booked.
         </p>
-        <p className="note-chip">
-          <Info size={14} aria-hidden="true" />
-          Demo form: validated in your browser, not sent anywhere
-        </p>
+      </div>
+
+      {/* Honeypot: hidden from people and assistive tech, but bots fill it in. */}
+      <div className="visually-hidden" aria-hidden="true">
+        <label htmlFor="bot-field">Leave this field empty</label>
+        <input ref={honeypotRef} id="bot-field" name="bot-field" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       {status === 'error' && errorList.length > 0 && (
@@ -338,9 +399,22 @@ export default function BookingForm() {
         </Field>
       </div>
 
+      {status === 'failed' && (
+        <div className="form-errors" ref={failedRef} tabIndex={-1} role="alert" aria-labelledby="failed-title">
+          <h3 id="failed-title" className="form-errors__title">
+            <CircleAlert size={18} aria-hidden="true" />
+            Your request couldn’t be sent
+          </h3>
+          <p className="form-errors__text">
+            Nothing was lost: your details are still filled in. Check your connection and try again, or call{' '}
+            <a href={site.phoneHref}>{site.phone}</a>.
+          </p>
+        </div>
+      )}
+
       <div className="booking-form__submit">
-        <Button type="submit" block>
-          Request booking
+        <Button type="submit" block arrow={status !== 'submitting'} disabled={status === 'submitting'}>
+          {status === 'submitting' ? 'Sending…' : status === 'failed' ? 'Try again' : 'Request booking'}
         </Button>
         <p className="label booking-form__privacy">Your details are only used to respond to this request.</p>
       </div>

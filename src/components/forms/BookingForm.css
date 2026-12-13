@@ -188,6 +188,11 @@
   color: var(--c-error);
 }
 
+.form-errors__text {
+  font-size: var(--fs-sm);
+  color: var(--c-text);
+}
+
 .booking-form__submit {
   display: grid;
   gap: var(--s-3);
