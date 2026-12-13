@@ -51,7 +51,7 @@ export function businessSchema() {
     disambiguatingDescription:
       'Fictional business created for a design portfolio. Phone number and email are non-working placeholders.',
     url: abs('/'),
-    telephone: '+1-954-555-0142',
+    telephone: '+1-555-555-0100',
     email: site.email,
     image: ogImage(images.heroSedan),
     logo: `${SITE_URL}/favicon.svg`,

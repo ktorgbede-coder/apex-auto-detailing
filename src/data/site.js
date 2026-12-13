@@ -12,8 +12,8 @@ export const site = {
   shortName: 'Apex',
   tagline: 'Perfection Is In The Details.',
   url: 'https://apexautod3tail.netlify.app',
-  phone: '(954) 555-0142',
-  phoneHref: 'tel:+19545550142',
+  phone: '(555) 555-0100',
+  phoneHref: 'tel:+15555550100',
   email: 'hello@apexdetailing.example',
   location: 'Deerfield Beach, FL',
   // Service-area business: city-level address only (no street), as Google
