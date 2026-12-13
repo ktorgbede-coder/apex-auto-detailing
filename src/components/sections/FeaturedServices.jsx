@@ -21,7 +21,7 @@ export default function FeaturedServices() {
               into a <em>craft.</em>
             </>
           }
-          lead="From a meticulous maintenance wash to multi-stage paint correction, every service follows the same process with the same attention to detail."
+          lead="From a meticulous maintenance wash to multi-stage paint correction and ceramic coating, every mobile detail we perform across Deerfield Beach and South Florida follows the same process and the same attention to detail."
           actions={
             <Button to="/services" variant="link">
               View all services
@@ -41,7 +41,7 @@ export default function FeaturedServices() {
                   {service.popular && <span className="service-tile__badge">Most booked</span>}
                 </p>
                 <h3 className="service-tile__title">
-                  <Link to={`/services#${service.slug}`} className="service-tile__link">
+                  <Link to={`/services/${service.slug}`} className="service-tile__link">
                     {service.name}
                   </Link>
                 </h3>

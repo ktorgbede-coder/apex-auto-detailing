@@ -10,9 +10,8 @@ const specs = [
   { k: 'Coverage', v: 'Boca → Fort Lauderdale' },
 ];
 
-// Widths must match the <link rel="preload"> in index.html so the preloaded
-// file is reused rather than downloaded twice.
-const HERO_WIDTHS = [800, 1400, 2000];
+// Shared with the build-time <link rel="preload"> so the preloaded file is reused.
+import { HERO_WIDTHS } from '../../seo/meta.js';
 
 export default function HomeHero() {
   return (
@@ -24,10 +23,9 @@ export default function HomeHero() {
 
       <div className="container hero__inner">
         <div className="hero__content">
-          <p className="label label--gold hero__kicker">
-            Premium mobile detailing <span aria-hidden="true">·</span> Deerfield Beach, FL
-          </p>
           <h1 id="hero-title" className="display h-xl hero__title">
+            {/* Topic + location inside the H1 for search; styled as a small label */}
+            <span className="hero__kicker">Mobile car detailing in Deerfield Beach, FL</span>
             <span className="hero__line">Perfection</span>{' '}
             <span className="hero__line">is in the</span>{' '}
             <span className="hero__line">

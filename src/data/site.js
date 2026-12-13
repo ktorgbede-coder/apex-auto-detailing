@@ -16,10 +16,14 @@ export const site = {
   phoneHref: 'tel:+19545550142',
   email: 'hello@apexdetailing.example',
   location: 'Deerfield Beach, FL',
+  // Service-area business: city-level address only (no street), as Google
+  // recommends for businesses that travel to customers.
+  address: { locality: 'Deerfield Beach', region: 'FL', postalCode: '33441', country: 'US' },
+  priceRange: '$$–$$$',
   addressNote: 'Mobile service. Studio address shared when you book.',
   hours: [
-    { days: 'Mon – Fri', time: '7:30 AM – 6:00 PM' },
-    { days: 'Saturday', time: '8:00 AM – 4:00 PM' },
+    { days: 'Mon – Fri', time: '7:30 AM – 6:00 PM', schema: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '07:30', closes: '18:00' } },
+    { days: 'Saturday', time: '8:00 AM – 4:00 PM', schema: { days: ['Saturday'], opens: '08:00', closes: '16:00' } },
     { days: 'Sunday', time: 'Closed' },
   ],
 };
@@ -28,6 +32,7 @@ export const navLinks = [
   { to: '/services', label: 'Services' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/about', label: 'About' },
+  { to: '/guides', label: 'Guides' },
   { to: '/contact', label: 'Contact' },
 ];
 

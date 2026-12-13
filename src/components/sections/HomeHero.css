@@ -57,6 +57,18 @@
   line-height: 0.95;
 }
 
+.hero__kicker {
+  display: block;
+  margin-bottom: var(--s-5);
+  font-family: var(--f-mono);
+  font-stretch: 100%;
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: var(--tracking-label);
+  color: var(--c-gold);
+}
+
 .hero__line {
   display: inline-block;
   animation: rise 1s var(--ease-out) both;

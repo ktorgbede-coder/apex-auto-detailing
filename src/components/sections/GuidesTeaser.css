@@ -1,0 +1,91 @@
+.guide-cards {
+  display: grid;
+  gap: var(--s-5);
+}
+
+@media (min-width: 40rem) {
+  .guide-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .guide-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.guide-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-sm);
+  background: var(--c-surface);
+  overflow: hidden;
+  transition: border-color var(--dur) var(--ease-out);
+}
+
+.guide-card:hover,
+.guide-card:focus-within {
+  border-color: rgb(198 161 91 / 0.55);
+}
+
+.guide-card:has(.guide-card__link:focus-visible) {
+  outline: 2px solid var(--c-gold);
+  outline-offset: 3px;
+}
+
+.guide-card__media {
+  aspect-ratio: 16 / 10;
+}
+
+.guide-card__body {
+  position: relative;
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+  padding: var(--s-5) var(--s-5) var(--s-6);
+  flex: 1;
+}
+
+.guide-card__title {
+  font-size: var(--fs-lg);
+  font-stretch: 108%;
+  font-weight: 650;
+  line-height: 1.25;
+  padding-right: var(--s-6);
+}
+
+.guide-card__link {
+  text-decoration: none;
+}
+
+/* Stretched link: whole card is one clickable target with a real link name */
+.guide-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.guide-card__link:focus-visible {
+  outline: none;
+}
+
+.guide-card__excerpt {
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+
+.guide-card__icon {
+  position: absolute;
+  top: var(--s-5);
+  right: var(--s-5);
+  color: var(--c-gold);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.guide-card:hover .guide-card__icon {
+  transform: translate(3px, -3px);
+}

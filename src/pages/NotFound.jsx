@@ -1,10 +1,8 @@
-import Seo from '../components/ui/Seo.jsx';
 import Button from '../components/ui/Button.jsx';
 
 export default function NotFound() {
   return (
     <>
-      <Seo title="Page not found" description="The page you were looking for could not be found." />
       <section className="section not-found" aria-labelledby="nf-title">
         <div className="container" style={{ paddingTop: 'var(--header-h)' }}>
           <p className="label label--gold">Error 404</p>

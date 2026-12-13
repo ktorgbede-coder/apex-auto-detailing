@@ -1,4 +1,3 @@
-import Seo from '../components/ui/Seo.jsx';
 import PageHero from '../components/sections/PageHero.jsx';
 import SectionHeading from '../components/ui/SectionHeading.jsx';
 import ProcessSteps from '../components/sections/ProcessSteps.jsx';
@@ -37,12 +36,9 @@ const strip = [
 export default function About() {
   return (
     <>
-      <Seo
-        title="About Us"
-        description="Apex Auto Detailing is a Deerfield Beach mobile detailing studio built by car enthusiasts around precision, protection and customer care."
-      />
       <PageHero
         eyebrow="About"
+        kicker="About our Deerfield Beach detailing studio"
         title={
           <>
             Driven by the <em>details.</em>
@@ -123,7 +119,7 @@ export default function About() {
 
       <section className="section section--surface" aria-labelledby="about-process">
         <div className="container">
-          <ProcessSteps headingId="about-process" title="How every appointment runs" />
+          <ProcessSteps headingId="about-process" title="How every appointment runs" level={2} />
           <ul role="list" className="strip">
             {strip.map((s, i) => (
               <Reveal as="li" key={s.caption} delay={i * 100}>

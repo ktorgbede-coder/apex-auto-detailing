@@ -40,6 +40,24 @@
   max-width: 18ch;
 }
 
+/* Descriptive line inside the H1 (topic + location), styled as a spec label */
+.page-hero__kicker {
+  display: block;
+  margin-bottom: var(--s-5);
+  font-family: var(--f-mono);
+  font-stretch: 100%;
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--c-gold);
+}
+
+.page-hero__crumbs li {
+  max-width: 100%;
+}
+
 .page-hero__inner > .note-chip {
   justify-self: start;
 }

@@ -1,0 +1,121 @@
+.area-page__intro {
+  display: grid;
+  gap: var(--s-8);
+}
+
+.area-page__jump {
+  display: grid;
+  gap: var(--s-5);
+  align-content: center;
+}
+
+.area-page__jump ul {
+  display: grid;
+  border-top: 1px solid var(--c-line);
+}
+
+.area-page__jump a {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--c-line);
+  font-size: var(--fs-lg);
+  font-stretch: 110%;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--dur) var(--ease-out);
+}
+
+.area-page__jump a:hover {
+  color: var(--c-gold-hi);
+}
+
+.area-page__jump svg {
+  color: var(--c-gold);
+}
+
+.area-page__map {
+  max-width: 36rem;
+  width: 100%;
+  justify-self: center;
+}
+
+@media (min-width: 64rem) {
+  .area-page__intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(3rem, 6vw, 7rem);
+    align-items: center;
+  }
+}
+
+.area-city {
+  scroll-margin-top: var(--header-h);
+}
+
+.area-city__inner {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.area-city__head {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+}
+
+.area-city__body {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 42rem;
+}
+
+.area-city__body p {
+  color: #c9c9c9;
+  font-size: var(--fs-md);
+}
+
+.area-city__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.area-city__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 var(--s-4);
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  transition: border-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+}
+
+.area-city__links a:hover {
+  border-color: var(--c-gold);
+  color: var(--c-gold-hi);
+}
+
+@media (min-width: 64rem) {
+  .area-city__inner {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(3rem, 6vw, 7rem);
+  }
+}
+
+/* Chip styles shared with the home Service Area section */
+.area__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.area__chips li {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}

@@ -3,6 +3,7 @@ import { Outlet } from 'react-router-dom';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import ScrollManager from './ScrollManager.jsx';
+import Seo from '../ui/Seo.jsx';
 
 function PageLoader() {
   return (
@@ -19,6 +20,7 @@ export default function Layout() {
         Skip to main content
       </a>
       <ScrollManager />
+      <Seo />
       <Header />
       <main id="main" tabIndex={-1}>
         <Suspense fallback={<PageLoader />}>

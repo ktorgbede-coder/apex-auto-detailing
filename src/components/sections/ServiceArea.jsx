@@ -42,7 +42,9 @@ export default function ServiceArea({ index = '05' }) {
             </ul>
 
             <p className="area__cta">
-              <span className="muted">Not sure if we reach you?</span>
+              <Button to="/service-area" variant="link">
+                See how we work in your city
+              </Button>
               <Button to="/contact" variant="link">
                 Ask about your address
               </Button>

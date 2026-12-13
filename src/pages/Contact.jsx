@@ -1,5 +1,4 @@
 import { Clock, Info, Mail, MapPin, Phone } from 'lucide-react';
-import Seo from '../components/ui/Seo.jsx';
 import PageHero from '../components/sections/PageHero.jsx';
 import BookingForm from '../components/forms/BookingForm.jsx';
 import Reveal from '../components/ui/Reveal.jsx';
@@ -15,13 +14,10 @@ const nextSteps = [
 export default function Contact() {
   return (
     <>
-      <Seo
-        title="Book a Detail"
-        description="Request a mobile detailing appointment in Deerfield Beach, Boca Raton, Pompano Beach or Fort Lauderdale. Choose your service and preferred date."
-      />
       <PageHero
         compact
-        eyebrow="Contact"
+        eyebrow="Book a detail"
+        kicker="Book mobile car detailing"
         title={
           <>
             Book your <em>detail.</em>

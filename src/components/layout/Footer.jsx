@@ -35,6 +35,9 @@ export default function Footer() {
                   <Link to={l.to}>{l.label}</Link>
                 </li>
               ))}
+              <li>
+                <Link to="/service-area">Service area</Link>
+              </li>
             </ul>
           </nav>
 
@@ -45,7 +48,7 @@ export default function Footer() {
             <ul role="list">
               {services.map((s) => (
                 <li key={s.slug}>
-                  <Link to={`/services#${s.slug}`}>{s.name}</Link>
+                  <Link to={`/services/${s.slug}`}>{s.name}</Link>
                 </li>
               ))}
             </ul>
@@ -79,20 +82,20 @@ export default function Footer() {
         </div>
 
         <p className="site-footer__areas">
-          <span className="label">Service area</span>
+          <Link to="/service-area" className="label site-footer__areas-link">Service area</Link>
           {[...serviceAreas.primary, ...serviceAreas.surrounding.slice(0, 5)].join(' · ')}
         </p>
 
         <div className="site-footer__bottom">
           <p>
-            © {year} {site.name}. Concept website for portfolio use. Business details are placeholders. Photography
+            © <span suppressHydrationWarning>{year}</span> {site.name}. Concept website for portfolio use. Business details are placeholders. Photography
             via{' '}
             <a href="https://unsplash.com" target="_blank" rel="noreferrer">
               Unsplash
             </a>
             .
           </p>
-          <a href="#top" className="site-footer__top-link" onClick={(e) => {
+          <a href="#main" className="site-footer__top-link" onClick={(e) => {
             e.preventDefault();
             window.scrollTo({ top: 0 });
             document.querySelector('.site-header__brand')?.focus({ preventScroll: true });

@@ -1,4 +1,6 @@
-.reveal {
+/* Content is only hidden when JS is running (html.js is set inline in <head>),
+   so prerendered pages stay fully readable without JavaScript. */
+.js .reveal {
   opacity: 0;
   transform: translate3d(0, 28px, 0);
   transition:
@@ -6,13 +8,13 @@
     transform var(--dur-slow) var(--ease-out) var(--reveal-delay, 0ms);
 }
 
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .js .reveal {
     opacity: 1;
     transform: none;
   }

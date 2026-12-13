@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CircleAlert, CircleCheck, Info, RotateCcw } from 'lucide-react';
 import Field from './Field.jsx';
@@ -76,9 +76,8 @@ async function sendBooking(values) {
  */
 export default function BookingForm() {
   const [params] = useSearchParams();
-  const preselected = services.some((s) => s.slug === params.get('service')) ? params.get('service') : '';
 
-  const [values, setValues] = useState({ ...EMPTY, service: preselected });
+  const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   // 'idle' | 'error' (validation) | 'submitting' | 'failed' (network/server) | 'success'
@@ -90,7 +89,17 @@ export default function BookingForm() {
   const failedRef = useRef(null);
   const honeypotRef = useRef(null);
   const formRef = useRef(null);
-  const bounds = useMemo(() => getDateBounds(), []);
+  // Date limits and the ?service= preselection depend on "today" and the URL,
+  // which differ between the build-time prerender and the visitor's browser,
+  // so they are applied after hydration to avoid a mismatch.
+  const [bounds, setBounds] = useState({ min: undefined, max: undefined });
+  const serviceParam = params.get('service');
+  useEffect(() => setBounds(getDateBounds()), []);
+  useEffect(() => {
+    if (services.some((s) => s.slug === serviceParam)) {
+      setValues((v) => ({ ...v, service: serviceParam }));
+    }
+  }, [serviceParam]);
 
   const update = (name, value) => {
     setValues((v) => ({ ...v, [name]: value }));

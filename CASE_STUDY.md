@@ -65,15 +65,18 @@
 4. **Content as data:** all copy, services and images live in `src/data/`, so a client edit never touches a component
 5. **Performance:** preloaded LCP image, CDN-resized AVIF/WebP, lazy images, route-level code splitting, self-hosted variable fonts
 6. **QA:** headless-browser screenshots at desktop and mobile widths, keyboard-only pass, and a reduced-motion pass
+7. **SEO pass:** prerendered every route to static HTML (React `prerenderToNodeStream` + hydration), per-page metadata and JSON-LD, a generated sitemap and robots.txt, service and guide pages built around real search intent, and an automated audit script (`npm run audit:seo`)
 
 **Challenges worth discussing**
 - *Wide car photo in a portrait viewport:* solved with a separate mobile composition instead of `object-fit` cropping
 - *Honest before/after without real client photos:* a CSS "before" treatment (haze, desaturation, a swirl texture) over the same frame, clearly labelled as a simulation
 - *Scroll reveals on lazily loaded routes:* the IntersectionObserver's first callback could arrive late, so elements already on screen now reveal immediately on mount
 - *A map without a map library:* city positions projected from real coordinates into a small, styled SVG
+- *Crawlable HTML from a React SPA:* React 19 moves large Suspense boundaries into hidden, script-revealed chunks by default, so lazy pages would have reached crawlers as a loading spinner. Setting `progressiveChunkSize` inlines them, and the build links each route's CSS to avoid layout shift
+- *Local SEO without doorway pages:* one service-area page with genuinely different copy per city, instead of four near-duplicate city pages
 
 ## 8. Outcome
-- A cohesive 5-page site, about 90 KB gzipped of JS on the home route, deployable free on Netlify
+- A cohesive site: 5 core pages plus 6 service pages, 5 guides and a service-area page (18 indexable URLs), about 90 KB gzipped of JS on the home route, deployable free on Netlify
 - *[Add Lighthouse scores after deploying: Performance / Accessibility / Best Practices / SEO]*
 - A reusable system: swapping brand tokens and data files re-skins it for another local service business
 
@@ -81,6 +84,7 @@
 - ✅ Connected Netlify Forms: booking requests arrive by email, with sending, success and failure states and spam protection
 - Send customers an automatic confirmation email (e.g. a Netlify Function and a free email API)
 - Swap in real client photography and verified Google reviews
-- Add LocalBusiness JSON-LD structured data and per-city landing pages for local SEO
+- ✅ Added LocalBusiness JSON-LD, service pages, guides and city-specific service-area content for local SEO
+- Verify in Google Search Console, then track impressions and queries to decide which content to expand
 - Run a usability test with 5 car owners on the booking flow
 - Add analytics events for CTA clicks and form drop-off

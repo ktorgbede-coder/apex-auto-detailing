@@ -9,7 +9,8 @@ export default function Logo({ className = '' }) {
         <path d="M15.2 26h9.6l-2.2-3.6h-5.2Z" fill="currentColor" opacity="0.45" />
       </svg>
       <span className="logo__type">
-        <span className="logo__name">Apex</span>
+        {/* The space keeps the accessible text "Apex Auto Detailing" (grid ignores it visually). */}
+        <span className="logo__name">Apex</span>{' '}
         <span className="logo__sub">Auto Detailing</span>
       </span>
     </span>

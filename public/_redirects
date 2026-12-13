@@ -1,1 +1,2 @@
-/*    /index.html   200
+# Every route is prerendered to its own HTML file, so no SPA catch-all is needed.
+# Unknown URLs get dist/404.html with a real 404 status.

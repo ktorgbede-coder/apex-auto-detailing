@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import { Expand, Info } from 'lucide-react';
-import Seo from '../components/ui/Seo.jsx';
 import PageHero from '../components/sections/PageHero.jsx';
 import SectionHeading from '../components/ui/SectionHeading.jsx';
 import CompareSlider from '../components/ui/CompareSlider.jsx';
@@ -26,12 +25,9 @@ export default function Gallery() {
 
   return (
     <>
-      <Seo
-        title="Gallery"
-        description="See premium detailing work: luxury vehicles, paint correction, ceramic coating and interior detailing, plus before-and-after comparisons."
-      />
       <PageHero
         eyebrow="Gallery"
+        kicker="Car detailing gallery"
         title={
           <>
             The finish, <em>up close.</em>
@@ -89,14 +85,14 @@ export default function Gallery() {
                   type="button"
                   className="gallery-card is-zoomable photo-frame"
                   onClick={() => setOpenIndex(i)}
-                  aria-label={`View larger: ${item.title}`}
                 >
+                  <span className="visually-hidden">View larger: </span>
                   <Photo
                     image={item.image}
-                    widths={[400, 700, 1000, 1400]}
-                    sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"
+                    widths={[400, 600, 800, 1100, 1400]}
+                    sizes="(min-width: 80rem) 26rem, (min-width: 40rem) 45vw, calc(100vw - 2.5rem)"
                   />
-                  <span className="gallery-card__caption" aria-hidden="true">
+                  <span className="gallery-card__caption">
                     <span className="label label--gold">{labelFor(item.category)}</span>
                     <span className="gallery-card__title">{item.title}</span>
                   </span>

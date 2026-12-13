@@ -6,7 +6,7 @@
 
 const BASE = 'https://images.unsplash.com/photo-';
 
-export const DEFAULT_WIDTHS = [480, 800, 1200, 1600, 2000];
+export const DEFAULT_WIDTHS = [480, 640, 800, 1200, 1600, 2000];
 
 /**
  * @param {object} image  An entry from src/data/images.js
