@@ -30,26 +30,53 @@
 
 /* ---- Simulated "before" condition ---------------------------------- */
 .compare__before .photo {
-  filter: saturate(0.55) contrast(0.78) brightness(0.86) sepia(0.2) blur(0.6px);
+  filter: saturate(0.42) contrast(0.7) brightness(0.84) sepia(0.3) blur(0.9px);
 }
 
+/* Large, soft, irregular patches only (no repeating dots or lines). */
 .compare__texture {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  /* A dull, hazy film: faded paint without any pattern overlay */
+  /* Lightening layer: milky oxidation and dried water-spot haze over a dull film */
   background:
-    linear-gradient(rgb(170 160 140 / 0.14), rgb(120 110 95 / 0.18));
+    radial-gradient(ellipse 34% 24% at 31% 38%, rgb(225 215 195 / 0.16), transparent 70%),
+    radial-gradient(ellipse 26% 20% at 74% 57%, rgb(225 215 195 / 0.13), transparent 70%),
+    radial-gradient(ellipse 20% 14% at 52% 22%, rgb(225 215 195 / 0.1), transparent 70%),
+    linear-gradient(rgb(170 160 140 / 0.18), rgb(120 110 95 / 0.22));
   mix-blend-mode: screen;
 }
 
+/* Darkening layer: road grime that builds toward the lower panels.
+   (A separate layer, because the screen-blended texture can only lighten.) */
+.compare__before::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 45% 30% at 22% 92%, rgb(95 78 55 / 0.45), transparent 70%),
+    radial-gradient(ellipse 40% 26% at 80% 95%, rgb(95 78 55 / 0.4), transparent 70%),
+    linear-gradient(to top, rgb(105 88 62 / 0.4), transparent 40%);
+  mix-blend-mode: multiply;
+}
+
 .compare--interior .compare__before .photo {
-  filter: saturate(0.5) contrast(0.8) brightness(0.78) sepia(0.45);
+  filter: saturate(0.42) contrast(0.74) brightness(0.74) sepia(0.5) blur(0.5px);
 }
 
 .compare--interior .compare__texture {
+  /* Faded, dusty cabin with a couple of soft stains */
   background:
-    linear-gradient(rgb(120 100 70 / 0.18), rgb(90 75 55 / 0.22));
+    radial-gradient(ellipse 28% 20% at 38% 70%, rgb(200 180 145 / 0.16), transparent 70%),
+    radial-gradient(ellipse 22% 16% at 70% 40%, rgb(200 180 145 / 0.12), transparent 70%),
+    linear-gradient(rgb(120 100 70 / 0.22), rgb(90 75 55 / 0.26));
+}
+
+.compare--interior .compare__before::after {
+  background:
+    radial-gradient(ellipse 30% 22% at 30% 85%, rgb(85 65 40 / 0.45), transparent 70%),
+    radial-gradient(ellipse 24% 18% at 65% 78%, rgb(85 65 40 / 0.35), transparent 70%);
 }
 
 /* ---- Divider & handle ---------------------------------------------- */
